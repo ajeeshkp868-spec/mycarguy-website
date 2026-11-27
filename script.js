@@ -73,7 +73,7 @@ if('IntersectionObserver'in window){
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
   }),{threshold:.12});
-  $$('.section-intro,.service-card,.process-heading,.process-steps,.contact-strip>div,.faq-new>div,.faq-items').forEach(element=>{
+  $$('.section-intro,.service-card,.process-heading,.process-steps,.contact-strip>div,.faq-new>div,.faq-items,.care-feature-copy,.care-feature-image,.ownership-copy,.ownership-image,.vehicle-area-intro,.vehicle-types,.service-area-note').forEach(element=>{
     element.classList.add('reveal');observer.observe(element);
   });
 }

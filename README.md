@@ -38,3 +38,7 @@ Photography and Google Fonts load from external providers. Replace those URLs wi
 ## Visual asset credit
 
 The homepage background video is a Pexels clip by Erik Mclean, listed as free to use: https://www.pexels.com/video/car-driving-at-night-13643105/. The clip is stored locally in `assets/hero-drive.mp4` and compressed for web delivery.
+
+## Design direction
+
+The one-page service structure and visual hierarchy take inspiration from the ProMotors reference: https://demo.bravisthemes.com/promotors/. The implementation uses original My Car Guy copy and styling, with service coordination and Kerala availability caveats tailored to this business. No ProMotors theme files or proprietary page content are included.
