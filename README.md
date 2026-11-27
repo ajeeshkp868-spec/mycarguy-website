@@ -30,7 +30,7 @@ If Netlify presents custom DNS targets for this particular site, use the values 
 - Responsive automotive concierge website with service explorer and booking modal
 - WhatsApp enquiry flow to +91 99958 80272; requests are not stored and appointment availability is not automatically confirmed
 - Showroom/dealer support and renewal coordination (insurance, PUC, registration, fitness and permit enquiries)
-- Approximate Kottakkal coverage, FAQ, click-to-call, sitemap and robots file
+- Approximate local coverage, FAQ, click-to-call, sitemap and robots file
 - No invented testimonials, prices, guarantees or confirmed availability
 
 Photography and Google Fonts load from external providers. Replace those URLs with locally hosted, licensed assets if preferred. Verify the company’s exact service policies before publishing.
