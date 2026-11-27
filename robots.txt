@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://mycarguy.com/sitemap.xml
+Sitemap: https://www.mycarguy.in/sitemap.xml
