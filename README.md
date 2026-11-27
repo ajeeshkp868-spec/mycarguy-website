@@ -34,3 +34,7 @@ If Netlify presents custom DNS targets for this particular site, use the values 
 - No invented testimonials, prices, guarantees or confirmed availability
 
 Photography and Google Fonts load from external providers. Replace those URLs with locally hosted, licensed assets if preferred. Verify the company’s exact service policies before publishing.
+
+## Visual asset credit
+
+The homepage background video is a Pexels clip by Erik Mclean, listed as free to use: https://www.pexels.com/video/car-driving-at-night-13643105/. The clip is stored locally in `assets/hero-drive.mp4` and compressed for web delivery.

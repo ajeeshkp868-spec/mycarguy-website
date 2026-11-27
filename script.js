@@ -1,21 +1,88 @@
-const services={
- maintenance:{title:'Servicing &<br>maintenance',text:'Routine servicing and preventive care, arranged around your day.',detail:'Cars, SUVs, bikes and more',image:'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1500&q=88',alt:'Vehicle maintenance in a professional workshop'},
- repairs:{title:'Mechanical &<br>electrical care',text:'Tell us what your vehicle is doing. We’ll help coordinate the next step.',detail:'We’ll discuss your concern first',image:'https://images.unsplash.com/photo-1632823471565-1ecdf5c6f9a0?auto=format&fit=crop&w=1500&q=88',alt:'Mechanic inspecting a vehicle'},
- bodywork:{title:'Paint &<br>bodywork',text:'From scratches to dents, ask us about repair and refinishing options.',detail:'Work confirmed before proceeding',image:'https://images.unsplash.com/photo-1635784063382-740b369d7c57?auto=format&fit=crop&w=1500&q=88',alt:'Automotive body repair'},
- detailing:{title:'Wash &<br>detailing',text:'Give your vehicle a proper clean inside and out, without rearranging your day.',detail:'Options depend on your vehicle',image:'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1500&q=88',alt:'Car wash and detailing'},
- showroom:{title:'Showroom &<br>dealer support',text:'Get help coordinating showroom visits, service appointments and ownership errands.',detail:'Provider and authorisation dependent',image:'https://images.unsplash.com/photo-1562519819-016930ada31b?auto=format&fit=crop&w=1500&q=88',alt:'Vehicle at a dealership'},
- renewals:{title:'Renewals &<br>vehicle documents',text:'Ask us about coordinating insurance, PUC and relevant vehicle document renewals.',detail:'Official renewals remain with authorised providers',image:'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1500&q=88',alt:'Vehicle paperwork being reviewed'},
- rental:{title:'A rental, while<br>you’re on the move',text:'Ask about a temporary vehicle while yours is being taken care of.',detail:'Subject to availability',image:'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1500&q=88',alt:'Rental car ready for use'},
- pickup:{title:'Pickup &<br>return',text:'We coordinate vehicle collection and return, with availability confirmed for your area.',detail:'Ask us to confirm your locality',image:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=88',alt:'Car ready for collection'}
-};
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const serviceButtons=$$('.service-tab');
-function setService(key){const item=services[key];if(!item)return;serviceButtons.forEach(b=>{const active=b.dataset.service===key;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active))});const photo=$('.service-photo');photo.style.opacity='.15';setTimeout(()=>{photo.style.backgroundImage=`url("${item.image}")`;photo.setAttribute('aria-label',item.alt);photo.style.opacity='1'},150);$('.service-count').textContent=`${String(Object.keys(services).indexOf(key)+1).padStart(2,'0')} / 08`;$('.service-copy h3').innerHTML=item.title;$('.service-copy>p').textContent=item.text;$('.service-meta>span').textContent=item.detail}
-serviceButtons.forEach(b=>b.addEventListener('click',()=>setService(b.dataset.service)));if(serviceButtons.length)setService('maintenance');
-const modal=$('.modal'),booking=$('#quick-booking');function openBooking(service='',vehicle=''){modal?.classList.add('open');modal?.setAttribute('aria-hidden','false');document.body.classList.add('lock');if(booking){booking.reset();if(service&&booking.elements.service)booking.elements.service.value=service;if(vehicle&&booking.elements.vehicle)booking.elements.vehicle.value=vehicle;setTimeout(()=>booking.elements.location?.focus(),180)}}function closeBooking(){modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
-$$('[data-book]').forEach(b=>b.addEventListener('click',()=>openBooking()));$$('[data-service-book]').forEach(b=>b.addEventListener('click',()=>openBooking(b.dataset.serviceBook)));$$('[data-close]').forEach(b=>b.addEventListener('click',closeBooking));document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeBooking();$('.chat-panel')?.classList.remove('open')}});
-booking?.addEventListener('submit',e=>{e.preventDefault();if(!booking.reportValidity())return;const d=new FormData(booking);const message=`Hello My Car Guy, I’d like to make a service enquiry.\nLocation: ${d.get('location')}\nVehicle: ${d.get('vehicle')}\nService: ${d.get('service')}\nPlease contact me to confirm availability.`;window.open(`https://wa.me/919995880272?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');closeBooking()});
-const chat=$('.chat-panel'),chatButton=$('.chat-icon'),question=$('#chat-question');chatButton?.addEventListener('click',()=>{const open=!chat.classList.contains('open');chat.classList.toggle('open',open);chat.setAttribute('aria-hidden',String(!open));if(open)setTimeout(()=>question?.focus(),120)});$('.chat-close')?.addEventListener('click',()=>{chat.classList.remove('open');chat.setAttribute('aria-hidden','true')});$('.chat-send')?.addEventListener('click',()=>{const q=question?.value.trim();if(!q){question?.focus();return}window.open(`https://wa.me/919995880272?text=${encodeURIComponent(`Hello My Car Guy, I have a question: ${q}`)}`,'_blank','noopener,noreferrer')});
-const menu=$('.menu-toggle'),nav=$('.nav');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});$$('.nav a').forEach(a=>a.addEventListener('click',()=>{menu?.setAttribute('aria-expanded','false');nav.classList.remove('open')}));window.addEventListener('scroll',()=>$('.header')?.classList.toggle('scrolled',scrollY>35),{passive:true});$('#year')&&($('#year').textContent=new Date().getFullYear());
-let vehicle='Car';$$('.vehicle').forEach(b=>b.addEventListener('click',()=>{$$('.vehicle').forEach(v=>{v.classList.toggle('active',v===b);v.setAttribute('aria-selected',String(v===b))});vehicle=b.dataset.vehicle;$('#vehicle-caption').textContent=`Tell us about your ${vehicle.toLowerCase()} and we’ll confirm the suitable service and pickup options.`}));$('#vehicle-book')?.addEventListener('click',()=>openBooking('',vehicle));
-if('IntersectionObserver'in window){const revealIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealIO.unobserve(e.target)}}),{threshold:.1});$$('.section-heading,.service-layout,.steps article,.showroom-copy,.renewals-copy,.comparison>div,.center-heading,.vehicle-select,.coverage-copy,.local-card,.faq-intro,.faq-list,.final-content').forEach(el=>{el.classList.add('reveal');revealIO.observe(el)});const roadIO=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const mobile=innerWidth<=760;$('.road-progress').style[mobile?'height':'width']='100%';$('.road-dot').style[mobile?'top':'left']=mobile?'calc(100% - 12px)':'100%'}}),{threshold:.25});$('.journey-track')&&roadIO.observe($('.journey-track'))}
+const $=(selector,root=document)=>root.querySelector(selector);
+const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
+const modal=$('.modal');
+const booking=$('#quick-booking');
+const menu=$('.menu-toggle');
+const nav=$('.site-nav');
+
+function openBooking(service=''){
+  if(!modal)return;
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.classList.add('lock');
+  if(booking){
+    booking.reset();
+    if(service)booking.elements.service.value=service;
+    window.setTimeout(()=>booking.elements.location.focus(),160);
+  }
+}
+function closeBooking(){
+  modal?.classList.remove('open');
+  modal?.setAttribute('aria-hidden','true');
+  document.body.classList.remove('lock');
+}
+$$('[data-book]').forEach(button=>button.addEventListener('click',()=>openBooking()));
+$$('[data-service-book]').forEach(button=>button.addEventListener('click',()=>openBooking(button.dataset.serviceBook)));
+$$('[data-close]').forEach(button=>button.addEventListener('click',closeBooking));
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    closeBooking();
+    $('.chat-panel')?.classList.remove('open');
+    $('.chat-panel')?.setAttribute('aria-hidden','true');
+  }
+});
+booking?.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!booking.reportValidity())return;
+  const data=new FormData(booking);
+  const message=`Hello My Car Guy, I’d like to make a vehicle care enquiry.\nLocation: ${data.get('location')}\nVehicle: ${data.get('vehicle')}\nService: ${data.get('service')}\nPlease contact me to confirm availability.`;
+  window.open(`https://wa.me/919995880272?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+  closeBooking();
+});
+menu?.addEventListener('click',()=>{
+  const isOpen=menu.getAttribute('aria-expanded')==='true';
+  menu.setAttribute('aria-expanded',String(!isOpen));
+  menu.setAttribute('aria-label',isOpen?'Open menu':'Close menu');
+  nav?.classList.toggle('open',!isOpen);
+});
+$$('.site-nav a').forEach(link=>link.addEventListener('click',()=>{
+  menu?.setAttribute('aria-expanded','false');
+  menu?.setAttribute('aria-label','Open menu');
+  nav?.classList.remove('open');
+}));
+window.addEventListener('scroll',()=>$('.site-header')?.classList.toggle('scrolled',window.scrollY>30),{passive:true});
+$('#year').textContent=new Date().getFullYear();
+const chat=$('.chat-panel');
+const question=$('#chat-question');
+$('.chat-icon')?.addEventListener('click',()=>{
+  const open=!chat.classList.contains('open');
+  chat.classList.toggle('open',open);
+  chat.setAttribute('aria-hidden',String(!open));
+  if(open)window.setTimeout(()=>question?.focus(),100);
+});
+$('.chat-close')?.addEventListener('click',()=>{
+  chat.classList.remove('open');
+  chat.setAttribute('aria-hidden','true');
+});
+$('.chat-send')?.addEventListener('click',()=>{
+  const text=question?.value.trim();
+  if(!text){question?.focus();return;}
+  window.open(`https://wa.me/919995880272?text=${encodeURIComponent(`Hello My Car Guy, I have a question: ${text}`)}`,'_blank','noopener,noreferrer');
+});
+if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}
+  }),{threshold:.12});
+  $$('.section-intro,.service-card,.process-heading,.process-steps,.contact-strip>div,.faq-new>div,.faq-items').forEach(element=>{
+    element.classList.add('reveal');observer.observe(element);
+  });
+}
+const video=$('.hero-video');
+if(video){
+  video.muted=true;
+  video.play().catch(()=>{});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)video.pause();
+    else video.play().catch(()=>{});
+  });
+}
